@@ -6,9 +6,7 @@ from core.exceptions import CartEmptyException
 
 
 def create_order_from_cart(user, shipping_address='', phone_number='', notes=''):
-    """
-    Foydalanuvchi savatidan buyurtma yaratish
-    """
+
     with transaction.atomic():
         # 1. Savatni olish
         cart = Cart.objects.filter(user=user).first()
@@ -35,7 +33,7 @@ def create_order_from_cart(user, shipping_address='', phone_number='', notes='')
             if product.quantity < cart_item.quantity:
                 order.delete()
                 raise ValueError(
-                    f"{product.title} mahsulotidan faqat {product.quantity} ta qolgan"
+                    f"{product.title} mahsulotidan faqat {product.quantity} ta qolgan!!!"
                 )
 
             # Mahsulot miqdorini kamaytirish

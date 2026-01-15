@@ -55,16 +55,16 @@ class NewVerifyCode(APIView):
             send_email(user.email, code)
         elif user.auth_type == VIA_PHONE:
             code = user.generate_code(VIA_PHONE)
-            print(f"Telefon raqamiga yuborilgan kod: {code}")
+            print(f"Telefon raqamiga yuborilgan kod : {code}")
         else:
             raise ValidationError({
                 'success': 'False',
-                'message': 'Telefon raqam yoki emailni togri kiriting'
+                'message': 'Telefon raqam yoki emailni togri kiriting !!! '
             })
 
         data = {
             'success': True,
-            'message': 'Kod yuborildi'
+            'message': 'Kod yuborildi !!!'
         }
         return Response(data)
 
@@ -74,12 +74,12 @@ class NewVerifyCode(APIView):
         if verify.exists():
             raise ValidationError({
                 'success': False,
-                'message': 'Sizda active code mavjud'
+                'message': 'Sizda active code mavjud !!!'
             })
         if user.auth_status in [CODE_VERIFIED, DONE, CLIENT]:
             raise ValidationError({
                 'success': False,
-                'message': 'Sizda code tasdiqlangan'
+                'message': 'Sizda code tasdiqlangan !!! '
             })
         return True
 
@@ -101,7 +101,7 @@ class UserChangeView(UpdateAPIView):
 
         data = {
             'success': True,
-            "message": "Sizning malumotlaringiz saqlandi",
+            "message": "Sizning malumotlaringiz saqlandi !!! ",
             'auth_status': self.request.user.auth_status,
         }
         return Response(data, status=status.HTTP_200_OK)
@@ -133,7 +133,7 @@ class UserPhotoUploadView(UpdateAPIView):
 
         data = {
             'status': status.HTTP_200_OK,
-            'message': 'Rasm o\'zgartirildi'
+            'message': 'Rasm o\'zgartirildi !!! '
         }
         return Response(data)
 
@@ -160,13 +160,13 @@ class LogOutView(APIView):
             token.blacklist()
             data = {
                 'success': True,
-                'message': "Siz tizimdan chiqdingiz"
+                'message': "Siz tizimdan chiqdingiz !!! "
             }
             return Response(data, status=status.HTTP_205_RESET_CONTENT)
         except TokenError:
             return Response({
                 'success': False,
-                'message': 'Token xato'
+                'message': 'Token xato !!! '
             }, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -193,12 +193,12 @@ class ForgotPasswordView(APIView):
         else:
             raise ValidationError({
                 "success": False,
-                'message': "Email yoki telefon raqami kiritilishi kerak"
+                'message': "Email yoki telefon raqami kiritilishi kerak !!! "
             })
 
         return Response({
             "success": True,
-            'message': "Tasdiqlash kodi muvaffaqiyatli yuborildi",
+            'message': "Tasdiqlash kodi muvaffaqiyatli yuborildi !!! ",
             "access": user.token()['access'],
             "refresh": user.token()['refresh_token'],
             "user_status": user.auth_status,
@@ -219,11 +219,11 @@ class ResetPasswordView(UpdateAPIView):
         try:
             user = User.objects.get(id=response.data.get('id', self.request.user.id))
         except ObjectDoesNotExist:
-            raise NotFound(detail='Foydalanuvchi topilmadi')
+            raise NotFound(detail='Foydalanuvchi topilmadi !!! ')
 
         return Response({
             'success': True,
-            'message': "Parolingiz muvaffaqiyatli o'zgartirildi",
+            'message': "Parolingiz muvaffaqiyatli o'zgartirildi !!! ",
             'access': user.token()['access'],
             'refresh': user.token()['refresh_token'],
         }, status=status.HTTP_200_OK)

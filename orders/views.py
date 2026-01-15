@@ -25,7 +25,7 @@ class CreateOrderView(APIView):
             )
 
             return Response({
-                'message': 'Buyurtma muvaffaqiyatli yaratildi',
+                'message': 'Buyurtma muvaffaqiyatli yaratildi !!!',
                 'order': OrderSerializer(order).data
             }, status=status.HTTP_201_CREATED)
 
@@ -68,7 +68,7 @@ class UpdateOrderStatusView(APIView):
 
         new_status = serializer.validated_data['status']
 
-        # Status o'zgarishini tekshirish
+        # check Status
         valid_transitions = {
             'new': ['paid', 'cancelled'],
             'paid': ['shipped', 'cancelled'],
@@ -79,14 +79,14 @@ class UpdateOrderStatusView(APIView):
 
         if new_status not in valid_transitions.get(order.status, []):
             return Response({
-                'error': f"{order.status} dan {new_status} ga o'tish mumkin emas"
+                'error': f"{order.status} dan {new_status} ga o'tish mumkin emas !!! "
             }, status=status.HTTP_400_BAD_REQUEST)
 
         order.status = new_status
         order.save()
 
         return Response({
-            'message': 'Buyurtma statusi yangilandi',
+            'message': 'Buyurtma statusi yangilandi !!! ',
             'order': OrderSerializer(order).data
         })
 
@@ -100,12 +100,12 @@ class CancelOrderView(APIView):
         # Faqat egasi yoki admin bekor qilishi mumkin
         if order.user != request.user and not request.user.is_staff:
             return Response({
-                'error': 'Ruxsat yo\'q'
+                'error': 'Ruxsat yoq !!!'
             }, status=status.HTTP_403_FORBIDDEN)
 
         if not order.can_cancel:
             return Response({
-                'error': 'Bu buyurtmani bekor qilish mumkin emas'
+                'error': 'Bu buyurtmani bekor qilish mumkin emas !!! '
             }, status=status.HTTP_400_BAD_REQUEST)
 
         # Mahsulotlarni qaytarish
@@ -114,9 +114,9 @@ class CancelOrderView(APIView):
                 item.product.quantity += item.quantity
                 item.product.save()
 
-        order.status = 'cancelled'
+        order.status = 'cancelled !!! '
         order.save()
 
         return Response({
-            'message': 'Buyurtma bekor qilindi'
+            'message': 'Buyurtma bekor qilindi !!! '
         })
